@@ -13,4 +13,22 @@ def openport(port):
 def closeport():
     ser.close()
 
-
+def get_real(typ,zaihe):
+    global ser,seq,buf
+    seq=(seq+1)%256
+    frame=build(typ,seq,zaihe)
+    
+    for _ in range(3):
+        ser.write(frame)
+        for _ in range(6):
+            a=ser.read(64)
+            if a:
+                buf+=a
+                f,res=parse(buf)
+                if f is None:
+                    buf = res
+                    continue
+                else:
+                    if f["seq"]==seq
+                    return f
+            
