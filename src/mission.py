@@ -3,7 +3,7 @@ from src.link import get_real
 
 
 def readname():
-    f=get_real(0x01)
+    f=get_real(0x01,b"")
     i=f["data"]
 
     return {
