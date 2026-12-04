@@ -30,6 +30,7 @@ def get_real(typ,zaihe):
                     continue
                 else:
                     if f["seq"]==seq:
+                        buf = res
                         return f
 
     raise TimeoutError(f"0x{typ:02X}超时")
