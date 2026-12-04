@@ -16,5 +16,6 @@ def main():
         print("合限:",plate["light_request"])
     finally:
         l.closeport()
- if __name__=="__main__":
-        main()
+if __name__=="__main__":
+    main()
+
